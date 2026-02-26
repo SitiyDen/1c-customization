@@ -1,0 +1,953 @@
+<package xmlns="http://v8.1c.ru/8.1/xdto" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" elementFormQualified="true" attributeFormQualified="false">
+	<import namespace="http://www.1c.ru/SSL/Exchange/Message"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="DocumentRef.ЗаданиеТорговомуПредставителю" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="DocumentRef.ЗаказКлиента" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="DocumentRef.ЗаявкаНаВозвратТоваровОтКлиента" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="DocumentRef.ОплатаКлиента" base="d2p1:Ref"/>
+	<valueType name="EnumRef.СистемыНалогообложения" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>Общая</enumeration>
+		<enumeration>Упрощенная</enumeration>
+	</valueType>
+	<valueType name="EnumRef.СтавкиНДС" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>НДС18</enumeration>
+		<enumeration>НДС18_118</enumeration>
+		<enumeration>НДС10</enumeration>
+		<enumeration>НДС10_110</enumeration>
+		<enumeration>НДС0</enumeration>
+		<enumeration>БезНДС</enumeration>
+	</valueType>
+	<valueType name="EnumRef.ТипыЗначенийДополнительныхРеквизитов" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>Булево</enumeration>
+		<enumeration>Дата</enumeration>
+		<enumeration>Строка</enumeration>
+		<enumeration>Число</enumeration>
+		<enumeration>СправочникСсылкаЗначенияСвойствОбъектов</enumeration>
+		<enumeration>СправочникСсылкаЗначенияСвойствОбъектовИерархия</enumeration>
+	</valueType>
+	<valueType name="EnumRef.ТипыКонтактнойИнформации" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>Адрес</enumeration>
+		<enumeration>Телефон</enumeration>
+		<enumeration>АдресЭлектроннойПочты</enumeration>
+		<enumeration>Skype</enumeration>
+		<enumeration>ВебСтраница</enumeration>
+		<enumeration>Факс</enumeration>
+		<enumeration>Другое</enumeration>
+	</valueType>
+	<valueType name="EnumRef.ФормыОплаты" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>Наличная</enumeration>
+		<enumeration>Безналичная</enumeration>
+		<enumeration>ПлатежнаяКарта</enumeration>
+		<enumeration>Взаимозачет</enumeration>
+	</valueType>
+	<valueType name="EnumRef.ЮрФизЛицо" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration>ЮрЛицо</enumeration>
+		<enumeration>ФизЛицо</enumeration>
+		<enumeration>ЮрЛицоНеРезидент</enumeration>
+		<enumeration>ИндивидуальныйПредприниматель</enumeration>
+	</valueType>
+	<valueType name="EnumRef.ВидыКонтактнойИнформации" base="xs:string" variety="Atomic">
+		<enumeration/>
+		<enumeration xsi:type="xs:string">EmailКлиента</enumeration>
+		<enumeration xsi:type="xs:string">АдресКлиента</enumeration>
+		<enumeration xsi:type="xs:string">ДоставкиАдресКлиента</enumeration>
+		<enumeration xsi:type="xs:string">ТелефонКлиента</enumeration>
+		<enumeration xsi:type="xs:string">EmailКонтактногоЛица</enumeration>
+		<enumeration xsi:type="xs:string">ДомашнийТелефонКонтактногоЛица</enumeration>
+		<enumeration xsi:type="xs:string">МобильныйТелефонКонтактногоЛица</enumeration>
+		<enumeration xsi:type="xs:string">ТелефонКонтактногоЛица</enumeration>
+		<enumeration xsi:type="xs:string">EmailСклада</enumeration>
+		<enumeration xsi:type="xs:string">АдресСклада</enumeration>
+		<enumeration xsi:type="xs:string">ТелефонСклада</enumeration>
+		<enumeration xsi:type="xs:string">EmailОрганизации</enumeration>
+		<enumeration xsi:type="xs:string">ПочтовыйАдресОрганизации</enumeration>
+		<enumeration xsi:type="xs:string">ТелефонОрганизации</enumeration>
+		<enumeration xsi:type="xs:string">ФаксОрганизации</enumeration>
+		<enumeration xsi:type="xs:string">ФактАдресОрганизации</enumeration>
+		<enumeration xsi:type="xs:string">ЮрАдресОрганизации</enumeration>
+	</valueType>
+	<valueType name="ДокументОснованиеЗаявка" variety="Union" memberTypes="{http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders}DocumentRef.ЗаказКлиента {http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders}DocumentRef.ЗаданиеТорговомуПредставителю"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ВидЦен" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Номенклатура" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.НоменклатураГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Клиент" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.КлиентГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Контрагент" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.НоменклатураПрисоединенныйФайл" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ВидНоменклатуры" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ВидНоменклатурыГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ЕдиницаИзмерения" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Упаковка" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Склад" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.СкладГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ЦеноваяГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Валюта" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ВидКонтактнойИнформации" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ДоговорКлиента" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ДоговорКлиентаГруппа" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.Организация" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.КонтактноеЛицоКлиента" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.СтранаМира" base="d2p1:Ref"/>
+	<valueType xmlns:d2p1="http://www.1c.ru/SSL/Exchange/Message" name="CatalogRef.ЗаказПокупателяПрисоединенныйФайл" base="d2p1:Ref"/>
+	<objectType name="КлючевыеСвойстваВалюты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Валюта"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.Валюты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыКонтактнойИнформации">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ВидКонтактнойИнформации"/>
+		<property name="Description" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Тип" type="d3p1:EnumRef.ТипыКонтактнойИнформации"/>
+		<property name="ERPКод" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.ВидыКонтактнойИнформации">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыКонтактнойИнформации"/>
+		<property name="IsFolder" type="xs:boolean"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="РеквизитДопУпорядочивания" type="xs:decimal" lowerBound="0"/>
+		<property name="РедактированиеТолькоВДиалоге" type="xs:boolean" lowerBound="1"/>
+		<property name="МожноИзменятьСпособРедактирования" type="xs:boolean"/>
+		<property name="АдресТолькоРоссийский" type="xs:boolean"/>
+		<property name="ВключатьСтрануВПредставление" type="xs:boolean"/>
+		<property name="ОбязательноеЗаполнение" type="xs:boolean"/>
+		<property name="ПроверятьКорректность" type="xs:boolean"/>
+		<property name="СкрыватьНеактуальныеАдреса" type="xs:boolean"/>
+		<property name="Подсказка" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="РазрешитьВводНесколькихЗначений" type="xs:boolean"/>
+		<property name="ЗапрещатьВводНекорректного" type="xs:boolean"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыНоменклатурыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ВидНоменклатурыГруппа"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваВидыНоменклатурыГруппа" lowerBound="0"/>
+		<property name="Description" type="xs:string"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыНоменклатуры">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ВидНоменклатуры"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваВидыНоменклатурыГруппа" lowerBound="0"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.ВидыНоменклатуры">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыНоменклатуры"/>
+		<property name="IsFolder" type="xs:boolean"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+	</objectType>
+	<objectType name="CatalogObject.ВидыНоменклатурыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыНоменклатурыГруппа"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваВидыЦен">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ВидЦен"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВалютаЦены" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property name="ЦенаВключаетНДС" type="xs:boolean"/>
+	</objectType>
+	<objectType name="CatalogObject.ВидыЦен">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваВидыЦен"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваДоговорыКлиентов">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ДоговорКлиента"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКодДоговора" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВалютаВзаиморасчетов" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Контрагент" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.ДоговорыКлиентов">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваДоговорыКлиентов"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0" nillable="true"/>
+		<property name="Дата" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="Действует" type="xs:boolean"/>
+		<property name="Комиссия" type="xs:boolean"/>
+		<property name="Номер" type="xs:string" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="УникальныйКлюч" type="xs:string"/>
+		<property name="ЕстьУточнениеЦен" type="xs:boolean"/>
+		<property name="СуммаДолгаПоДоговору" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="ДополнительнаяИнформация" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.ДополнительныеРеквизитыИСведения">
+		<property name="Ref" type="xs:anyType"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Description" type="xs:string"/>
+		<property name="PredefinedDataName" type="xs:string" lowerBound="0"/>
+		<property name="Виден" type="xs:boolean"/>
+		<property name="ВладелецДополнительныхЗначений" type="xs:anyType"/>
+		<property name="ДополнительныеЗначенияИспользуются" type="xs:boolean"/>
+		<property name="ДополнительныеЗначенияСВесом" type="xs:boolean"/>
+		<property name="Доступен" type="xs:boolean"/>
+		<property name="Заголовок" type="xs:string"/>
+		<property name="ЗаголовокФормыВыбораЗначения" type="xs:string"/>
+		<property name="ЗаголовокФормыЗначения" type="xs:string"/>
+		<property name="ЗаполнятьОбязательно" type="xs:boolean"/>
+		<property name="МногострочноеПолеВвода" type="xs:decimal"/>
+		<property name="НаборСвойств" type="xs:anyType"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ТипЗначения" type="d3p1:EnumRef.ТипыЗначенийДополнительныхРеквизитов"/>
+		<property name="ФорматСвойства" type="xs:string"/>
+		<property name="ЭтоДополнительноеСведение" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЗависимостиДополнительныхРеквизитов" type="d3p1:CatalogTabularSectionRow.ДополнительныеРеквизитыИСведения.ЗависимостиДополнительныхРеквизитов" lowerBound="0" upperBound="99999"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЕдиницыИзмерения">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ЕдиницаИзмерения"/>
+		<property name="Code" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Description" type="xs:string"/>
+		<property name="МеждународноеСокращение" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НаименованиеПолное" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.ЕдиницыИзмерения">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЕдиницыИзмерения"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваУпаковкиНоменклатуры">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Упаковка"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Владелец" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="Коэффициент" type="xs:decimal"/>
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЕдиницаИзмерения" type="d3p1:КлючевыеСвойстваЕдиницыИзмерения"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВесЕдиницаИзмерения" type="d3p1:КлючевыеСвойстваЕдиницыИзмерения"/>
+		<property name="Вес" type="xs:decimal" lowerBound="0"/>
+		<property name="Штрихкод" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.УпаковкиНоменклатуры">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры"/>
+	</objectType>
+	<objectType name="CatalogObject.ЗначенияСвойствОбъектов">
+		<property name="IsFolder" type="xs:boolean"/>
+		<property name="Ref" type="xs:anyType"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Owner" type="xs:string" nillable="true"/>
+		<property name="Parent" type="xs:string" nillable="true"/>
+		<property name="Description" type="xs:string"/>
+		<property name="PredefinedDataName" type="xs:string" lowerBound="0"/>
+		<property name="Вес" type="xs:decimal" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.ЗначенияСвойствОбъектовИерархия">
+		<property name="Ref" type="xs:anyType"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Owner" type="xs:string" nillable="true"/>
+		<property name="Parent" type="xs:string" nillable="true"/>
+		<property name="Description" type="xs:string"/>
+		<property name="PredefinedDataName" type="xs:string" lowerBound="0"/>
+		<property name="Вес" type="xs:decimal"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваКлиенты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Клиент"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваКлиентыГруппа" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваКлиентыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.КлиентГруппа"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваКлиентыГруппа" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.Клиенты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0"/>
+		<property name="ВремяДоставкиПо" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВремяДоставкиС" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДополнительнаяИнформацияПоДоставке" type="xs:string" lowerBound="0"/>
+		<property name="ОтгрузкаЗапрещена" type="xs:boolean"/>
+		<property name="ПричинаДобавленияВСтопЛист" type="xs:string" lowerBound="0"/>
+		<property name="Самовывоз" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="СтрокаПоиска" type="xs:string"/>
+		<property name="ДополнительнаяИнформация" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактноеЛицо" type="d3p1:КлючевыеСвойстваКонтактныеЛицаКлиентов" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактнаяИнформация" type="d3p1:КонтактнаяИнформация" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:CatalogTabularSectionRow.Клиенты.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:КонтактнаяИнформация.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="КонтактнаяИнформация.Строка">
+		<property name="Страна" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="Регион" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="Город" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0" nillable="true" form="Attribute"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Тип" type="d3p1:EnumRef.ТипыКонтактнойИнформации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Вид" type="d3p1:EnumRef.ВидыКонтактнойИнформации" lowerBound="0" nillable="true"/>
+		<property name="Представление" type="xs:string" nillable="true"/>
+		<property name="ЗначенияПолей" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.КлиентыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваКлиентыГруппа"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваКонтактныеЛицаКлиентов">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.КонтактноеЛицоКлиента"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.КонтактныеЛицаКлиентов">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваКонтактныеЛицаКлиентов"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="ДатаРождения" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="ДолжностьПоВизитке" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактнаяИнформация" type="d3p1:КонтактнаяИнформация" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваКонтрагенты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Контрагент"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.Контрагенты">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваКонтрагенты"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="ПредставлениеКонтрагента" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЮрФизЛицо" type="d3p1:EnumRef.ЮрФизЛицо" lowerBound="0"/>
+		<property name="ИННКПП" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваНоменклатура">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Номенклатура"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваНоменклатураГруппа" lowerBound="0" nillable="false"/>
+		<property name="ERPКодНоменклатура" type="xs:string"/>
+		<property name="ERPКодХарактеристика" type="xs:string" lowerBound="0"/>
+		<property name="Артикул" type="xs:string" nillable="true"/>
+		<property name="НаименованиеПолное" type="xs:string"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваНоменклатураГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.НоменклатураГруппа"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваНоменклатураГруппа" lowerBound="0"/>
+		<property name="ERPКодНоменклатура" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.Номенклатура">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="IsFolder" type="xs:boolean"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВесЕдиницаИзмерения" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры" lowerBound="0"/>
+		<property name="ВесЗнаменатель" type="xs:decimal"/>
+		<property name="ВесИспользовать" type="xs:boolean"/>
+		<property name="ВесМожноУказыватьВДокументах" type="xs:boolean"/>
+		<property name="ВесЧислитель" type="xs:decimal"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидНоменклатуры" type="d3p1:КлючевыеСвойстваВидыНоменклатуры"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЕдиницаЗаказа" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЕдиницаИзмерения" type="d3p1:КлючевыеСвойстваЕдиницыИзмерения"/>
+		<property name="Описание" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="СтавкаНДСЧислом" type="xs:decimal" lowerBound="0"/>
+		<property name="СтрокаПоиска" type="xs:string"/>
+		<property name="Услуга" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ФайлКартинки" type="d3p1:КлючевыеСвойстваНоменклатураПрисоединенныеФайлы" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЦеноваяГруппа" type="d3p1:КлючевыеСвойстваЦеновыеГруппы" lowerBound="0" nillable="true"/>
+		<property name="Штрихкод" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:CatalogTabularSectionRow.Номенклатура.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.НоменклатураГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваНоменклатураГруппа"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваНоменклатураПрисоединенныеФайлы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.НоменклатураПрисоединенныйФайл"/>
+		<property name="Description" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.НоменклатураПрисоединенныеФайлы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваНоменклатураПрисоединенныеФайлы"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВладелецФайла" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="ДатаСоздания" type="xs:dateTime"/>
+		<property name="Описание" type="xs:string" lowerBound="0"/>
+		<property name="Размер" type="xs:decimal" lowerBound="0"/>
+		<property name="Расширение" type="xs:string" lowerBound="0"/>
+		<property name="ХранимыйФайл" type="xs:base64Binary"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОрганизации">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Организация"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property name="ИНН" type="xs:string" lowerBound="0"/>
+		<property name="КПП" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.Организации">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Префикс" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="СистемаНалогообложения" type="d3p1:EnumRef.СистемыНалогообложения" lowerBound="0"/>
+		<property name="Руководитель" type="xs:string" lowerBound="0"/>
+		<property name="ГлавныйБухгалтер" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактнаяИнформация" type="d3p1:CatalogTabularSectionRow.Организации.КонтактнаяИнформация" lowerBound="0" upperBound="99999" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:CatalogTabularSectionRow.Организации.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0"/>
+		<property name="СвидетельствоСерияНомер" type="xs:string" lowerBound="0"/>
+		<property name="СвидетельствоДатаВыдачи" type="xs:dateTime" lowerBound="0"/>
+		<property name="НомерСчета" type="xs:string" lowerBound="0"/>
+		<property name="Банк" type="xs:string" lowerBound="0"/>
+		<property name="БИК" type="xs:string" lowerBound="0"/>
+		<property name="ГородБанка" type="xs:string" lowerBound="0"/>
+		<property name="КоррСчет" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЮрФизЛицо" type="d3p1:EnumRef.ЮрФизЛицо"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваСклады">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.Склад"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваСкладыГруппа" lowerBound="0" nillable="true"/>
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваСкладыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.СкладГруппа"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Parent" type="d3p1:КлючевыеСвойстваСкладыГруппа" lowerBound="0"/>
+		<property name="Description" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.Склады">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваСклады"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ГруппаСкладов" type="d3p1:КлючевыеСвойстваСкладыГруппа" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактнаяИнформация" type="d3p1:CatalogTabularSectionRow.Склады.КонтактнаяИнформация" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogObject.СкладыГруппа">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваСкладыГруппа"/>
+	</objectType>
+	<objectType name="CatalogObject.СостоянияЗаявокНаВозвратТоваровОтКлиентов">
+		<property name="Description" type="xs:string"/>
+		<property name="ERPКод" type="xs:string"/>
+		<property name="Порядок" type="xs:decimal"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваСтраныМира">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.СтранаМира"/>
+		<property name="Code" type="xs:string"/>
+		<property name="Description" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogObject.СтраныМира">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваСтраныМира"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="НаименованиеПолное" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="КодАльфа2" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="КодАльфа3" type="xs:string" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЦеновыеГруппы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ЦеноваяГруппа"/>
+		<property name="Description" type="xs:string"/>
+		<property name="Описание" type="xs:string" lowerBound="0"/>
+	</objectType>
+	<objectType name="CatalogObject.ЦеновыеГруппы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЦеновыеГруппы"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+	</objectType>
+	<objectType name="CatalogStatus">
+		<property name="ref" type="xs:string"/>
+		<property name="ТипОбъекта" type="xs:string"/>
+		<property name="Успешно" type="xs:boolean"/>
+		<property name="ERPКодДоговора" type="xs:string"/>
+		<property name="ERPКодСоглашения" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.ДополнительныеРеквизитыИСведения.ЗависимостиДополнительныхРеквизитов">
+		<property name="ЗависимоеСвойство" type="xs:string"/>
+		<property name="Реквизит" type="xs:anyType" nillable="true"/>
+		<property name="Условие" type="xs:string"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.Клиенты.ДополнительныеРеквизиты">
+		<property name="ТекстоваяСтрока" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="Свойство" type="xs:anyType"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.КонтактныеЛицаКлиентов.КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Страна" type="d3p1:CatalogRef.СтранаМира" lowerBound="0" form="Attribute"/>
+		<property name="Регион" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="Город" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Тип" type="d3p1:EnumRef.ТипыКонтактнойИнформации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Вид" type="d3p1:CatalogRef.ВидКонтактнойИнформации"/>
+		<property name="Представление" type="xs:string"/>
+		<property name="ЗначенияПолей" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.Номенклатура.ДополнительныеРеквизиты">
+		<property name="ТекстоваяСтрока" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="Свойство" type="xs:anyType"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.Организации.ДополнительныеРеквизиты">
+		<property name="ТекстоваяСтрока" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="Свойство" type="xs:anyType"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.Организации.КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Страна" type="d3p1:CatalogRef.СтранаМира" lowerBound="0" form="Attribute"/>
+		<property name="Регион" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="Город" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Тип" type="d3p1:EnumRef.ТипыКонтактнойИнформации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Вид" type="d3p1:CatalogRef.ВидКонтактнойИнформации"/>
+		<property name="Представление" type="xs:string"/>
+		<property name="ЗначенияПолей" type="xs:string"/>
+	</objectType>
+	<objectType name="CatalogTabularSectionRow.Склады.КонтактнаяИнформация">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Страна" type="d3p1:CatalogRef.СтранаМира" lowerBound="0" form="Attribute"/>
+		<property name="Регион" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="Город" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="АдресЭП" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="ДоменноеИмяСервера" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефона" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property name="НомерТелефонаБезКодов" type="xs:string" lowerBound="0" form="Attribute"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Тип" type="d3p1:EnumRef.ТипыКонтактнойИнформации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Вид" type="d3p1:CatalogRef.ВидКонтактнойИнформации"/>
+		<property name="Представление" type="xs:string"/>
+		<property name="ЗначенияПолей" type="xs:string"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЗаданиеТорговомуПредставителю">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:DocumentRef.ЗаданиеТорговомуПредставителю"/>
+		<property name="Date" type="xs:dateTime"/>
+		<property name="Number" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЗаданиеТорговомуПредставителю"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Posted" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Валюта" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property name="ВремяНачала" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВремяОкончания" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаВизитаПлан" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаВизитаФакт" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДетализацияПоНоменклатуре" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиента" type="d3p1:КлючевыеСвойстваДоговорыКлиентов"/>
+		<property name="ЖелаемаяДатаОтгрузки" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Контрагент" type="d3p1:КлючевыеСвойстваКонтрагенты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="Статус" type="xs:anyType" lowerBound="0"/>
+		<property name="СтатусОбмена" type="xs:anyType" lowerBound="0"/>
+		<property name="СуммаПлан" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Задачи" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.Задачи" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Товары" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.Товары" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДолгиПоЗаказам" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="РасшифровкаДебиторскойЗадолженности" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности" lowerBound="0"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.Товары">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.Товары.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.Товары.Строка">
+		<property name="НомерСтрокиДокумента" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="Количество" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="КоличествоУпаковок" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="КоличествоПлан" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="КоличествоУпаковокПлан" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="ПроцентРучнойСкидки" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="Сумма" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаРучнойСкидки" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаНДС" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Упаковка" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры" lowerBound="0" nillable="true"/>
+		<property name="Цена" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0" nillable="true"/>
+		<property name="СуммаСНДС" type="xs:decimal" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.Задачи">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.Задачи.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.Задачи.Строка">
+		<property name="ОписаниеЗадачи" type="xs:string"/>
+		<property name="Выполнена" type="xs:boolean" nillable="true"/>
+		<property name="ОписаниеРезультата" type="xs:string" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.ДолгиПоЗаказам.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЗаказКлиента" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Валюта" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property name="НашДолг" type="xs:decimal" nillable="true"/>
+		<property name="ПредставлениеЗаказа" type="xs:string"/>
+		<property name="ДолгКлиента" type="xs:decimal" nillable="true"/>
+		<property name="КОплатеПросрочено" type="xs:decimal" nillable="true"/>
+		<property name="КОтгрузкеПросрочено" type="xs:decimal" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:DocumentObject.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаданиеТорговомуПредставителю.РасшифровкаДебиторскойЗадолженности.Строка">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЗаказКлиента" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property name="Дата" type="xs:dateTime"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="РасчетныйДокумент" type="d3p1:КлючевыеСвойстваЗаказКлиента" nillable="false"/>
+		<property name="ПредставлениеРасчетногоДокумента" type="xs:string"/>
+		<property name="УменьшениеДолга" type="xs:decimal" nillable="true"/>
+		<property name="УвеличениеДолга" type="xs:decimal" nillable="true"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЗаказКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:DocumentRef.ЗаказКлиента"/>
+		<property name="Date" type="xs:dateTime"/>
+		<property name="Number" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаказКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Posted" type="xs:boolean"/>
+		<property name="АдресДоставки" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВалютаДокумента" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0"/>
+		<property name="ВремяДоставкиПо" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВремяДоставкиС" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаОтгрузки" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Договор" type="d3p1:КлючевыеСвойстваДоговорыКлиентов" lowerBound="0"/>
+		<property name="ДополнительнаяИнформацияПоДоставке" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property name="Комиссия" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Контрагент" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property name="Самовывоз" type="xs:boolean" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0" nillable="true"/>
+		<property name="СостояниеЗаказа" type="xs:anyType" lowerBound="0"/>
+		<property name="СостояниеДокументаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СтатусДокумента" type="xs:anyType" lowerBound="0"/>
+		<property name="СтатусДокументаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СтатусОбмена" type="xs:anyType" lowerBound="0"/>
+		<property name="СтатусОбменаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СуммаДокумента" type="xs:decimal"/>
+		<property name="СуммаНДСДокумента" type="xs:decimal" lowerBound="0"/>
+		<property name="ПечатнаяФормаДокумента" type="xs:base64Binary" lowerBound="0"/>
+		<property name="СостояниеДокументаИБ" type="xs:anyType" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Товары" type="d3p1:DocumentObject.ЗаказКлиента.Товары" lowerBound="0"/>
+		<property name="СуммаДолгаПоДокументу" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаОплатПоДокументу" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ФормаОплаты" type="d3p1:EnumRef.ФормыОплаты" lowerBound="0" nillable="true"/>
+		<property name="ДатаПредоплатыПоДокументу" type="xs:dateTime" lowerBound="0"/>
+		<property name="СуммаПредоплатыПоДокументу" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="ДатаОплаты" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаСледующегоПлатежа" type="xs:dateTime" lowerBound="0"/>
+		<property name="СуммаСледующегоПлатежа" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаДолгаПоДокументуУП" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаказКлиента.Товары">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:DocumentObject.ЗаказКлиента.Товары.Строка" lowerBound="0" upperBound="-1"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаказКлиента.Товары.Строка">
+		<property name="НомерСтрокиДокумента" type="xs:decimal" lowerBound="0"/>
+		<property name="Количество" type="xs:decimal"/>
+		<property name="КоличествоУпаковок" type="xs:decimal"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="Отменено" type="xs:boolean" lowerBound="0"/>
+		<property name="ПроцентРучнойСкидки" type="xs:decimal" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="Сумма" type="xs:decimal" nillable="true"/>
+		<property name="СуммаРучнойСкидки" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаНДС" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Упаковка" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры" lowerBound="0"/>
+		<property name="Цена" type="xs:decimal" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0"/>
+		<property name="СуммаСНДС" type="xs:decimal" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЗаявкаНаВозвратТоваровОтКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:DocumentRef.ЗаявкаНаВозвратТоваровОтКлиента"/>
+		<property name="Date" type="xs:dateTime"/>
+		<property name="Number" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentObject.ЗаявкаНаВозвратТоваровОтКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЗаявкаНаВозвратТоваровОтКлиента"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Posted" type="xs:boolean"/>
+		<property name="АдресДоставки" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Валюта" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0"/>
+		<property name="ВремяДоставкиПо" type="xs:dateTime" lowerBound="0"/>
+		<property name="ВремяДоставкиС" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаПоступления" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиента" type="d3p1:КлючевыеСвойстваДоговорыКлиентов"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property name="Комиссия" type="xs:boolean"/>
+		<property name="Комментарий" type="xs:string" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Контрагент" type="d3p1:КлючевыеСвойстваКонтрагенты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property name="ПечатнаяФормаДокумента" type="xs:base64Binary" lowerBound="0"/>
+		<property name="ПредставлениеДокумента" type="xs:string"/>
+		<property name="ПричинаВозврата" type="xs:string" lowerBound="0"/>
+		<property name="Самовывоз" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="СостояниеДокумента" type="xs:anyType" lowerBound="0"/>
+		<property name="СостояниеДокументаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СтатусДокумента" type="xs:anyType" lowerBound="0"/>
+		<property name="СтатусДокументаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СтатусОбмена" type="xs:anyType" lowerBound="0"/>
+		<property name="СтатусОбменаПорядок" type="xs:decimal" lowerBound="0"/>
+		<property name="СуммаДокумента" type="xs:decimal" lowerBound="0"/>
+		<property name="СуммаДолгаПоДокументу" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаДолгаПоДокументуУП" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаНДСДокумента" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ФормаОплаты" type="d3p1:EnumRef.ФормыОплаты" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Товары" type="d3p1:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.Товары" lowerBound="0" upperBound="99999"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДокументОснование" type="d3p1:ДокументОснованиеЗаявка" lowerBound="0" nillable="true"/>
+		<property name="СпособКомпенсации" type="xs:anyType" lowerBound="0"/>
+		<property name="ДополнительнаяИнформацияПоДоставке" type="xs:string" lowerBound="0"/>
+		<property name="ЖелаемаяДатаПоступления" type="xs:dateTime" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваОплатаКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:DocumentRef.ОплатаКлиента"/>
+		<property name="Date" type="xs:dateTime"/>
+		<property name="Number" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentObject.ОплатаКлиента">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваОплатаКлиента"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property name="Posted" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Валюта" type="d3p1:КлючевыеСвойстваВалюты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Организация" type="d3p1:КлючевыеСвойстваОрганизации"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Клиент" type="d3p1:КлючевыеСвойстваКлиенты"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Контрагент" type="d3p1:КлючевыеСвойстваКонтрагенты" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиента" type="d3p1:КлючевыеСвойстваДоговорыКлиентов" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДокументОснование" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property name="НомерВходящегоДокумента" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ДатаВходящегоДокумента" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="ВидПлатежнойКарты" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="НомерПлатежнойКарты" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="ПредставлениеДокумента" type="xs:string" lowerBound="0" nillable="true"/>
+		<property name="СтатусОбмена" type="xs:anyType" lowerBound="0" nillable="true"/>
+		<property name="СтатусОбменаПорядок" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаДокумента" type="xs:decimal"/>
+		<property name="ФормаОплаты" type="xs:string"/>
+	</objectType>
+	<objectType name="DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты">
+		<property name="ТекстоваяСтрока" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="Свойство" type="xs:anyType"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты">
+		<property name="ТекстоваяСтрока" type="xs:string" lowerBound="1" form="Attribute"/>
+		<property name="Свойство" type="xs:anyType"/>
+		<property name="Значение" type="xs:anyType" nillable="true"/>
+	</objectType>
+	<objectType name="DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.Товары">
+		<property name="Количество" type="xs:decimal"/>
+		<property name="КоличествоУпаковок" type="xs:decimal"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property name="Отменено" type="xs:boolean" lowerBound="0"/>
+		<property name="ПроцентРучнойСкидки" type="xs:decimal" lowerBound="0"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0"/>
+		<property name="Сумма" type="xs:decimal" nillable="true"/>
+		<property name="СуммаРучнойСкидки" type="xs:decimal" nillable="true"/>
+		<property name="СуммаНДС" type="xs:decimal" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Упаковка" type="d3p1:КлючевыеСвойстваУпаковкиНоменклатуры" lowerBound="0"/>
+		<property name="Цена" type="xs:decimal" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0"/>
+		<property name="СуммаСНДС" type="xs:decimal" nillable="true"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ТоварыНаСкладах">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Записи" type="d3p1:InformationRegisterRecord.ТоварыНаСкладахЗаписи" lowerBound="0"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ТоварыНаСкладахЗаписи">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:InformationRegisterRecord.ТоварыНаСкладахЗапись" upperBound="-1"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ТоварыНаСкладахЗапись">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады"/>
+		<property name="ВНаличии" type="xs:decimal" nillable="true"/>
+		<property name="СостояниеОстаткаИндекс" type="xs:decimal" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатуры">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Записи" type="d3p1:InformationRegisterRecord.ЦеныНоменклатурыЗаписи" lowerBound="0"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатурыЗаписи">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:InformationRegisterRecord.ЦеныНоменклатурыЗапись" upperBound="-1"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатурыЗапись">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0" nillable="true"/>
+		<property name="Цена" type="xs:decimal" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидНоменклатуры" type="d3p1:КлючевыеСвойстваВидыНоменклатуры" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="РодительНоменклатуры" type="d3p1:КлючевыеСвойстваНоменклатураГруппа" nillable="true"/>
+		<property name="СтрокаПоиска" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЦеноваяГруппа" type="d3p1:КлючевыеСвойстваЦеновыеГруппы" nillable="true"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентов">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиента" type="d3p1:КлючевыеСвойстваДоговорыКлиентов" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Записи" type="d3p1:InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентовЗаписи" lowerBound="0"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентовЗаписи">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Строка" type="d3p1:InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентовЗапись" upperBound="-1"/>
+	</objectType>
+	<objectType name="InformationRegisterRecord.ЦеныНоменклатурыПоДоговорамКлиентовЗапись">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиента" type="d3p1:КлючевыеСвойстваДоговорыКлиентов"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦены" type="d3p1:КлючевыеСвойстваВидыЦен" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Номенклатура" type="d3p1:КлючевыеСвойстваНоменклатура"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Склад" type="d3p1:КлючевыеСвойстваСклады" lowerBound="0" nillable="true"/>
+		<property name="Цена" type="xs:decimal"/>
+		<property name="Остаток" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидНоменклатуры" type="d3p1:КлючевыеСвойстваВидыНоменклатуры" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="РодительНоменклатуры" type="d3p1:КлючевыеСвойстваНоменклатураГруппа" lowerBound="0" nillable="true"/>
+		<property name="СостояниеОстаткаИндекс" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СтрокаПоиска" type="xs:string"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЦеноваяГруппа" type="d3p1:КлючевыеСвойстваЦеновыеГруппы" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="JobTargetSettings">
+		<property name="ЗаполнятьЗаданияПоДаннымИсторииПродаж" type="xs:boolean"/>
+		<property name="ПолучатьИнформациюОРасчетахСКлиентами" type="xs:boolean"/>
+		<property name="НачалоПериодаАнализаИсторииПродаж" type="xs:dateTime"/>
+		<property name="КонецПериодаАнализаИсторииПродаж" type="xs:dateTime"/>
+	</objectType>
+	<objectType name="JobTargetStatus">
+		<property name="ref" type="xs:string"/>
+		<property name="Статус" type="xs:string"/>
+		<property name="ПечатнаяФормаЗаказа" type="xs:base64Binary"/>
+	</objectType>
+	<objectType name="MessageExchange">
+		<property name="ResultMessage" type="xs:string"/>
+		<property name="Success" type="xs:boolean"/>
+		<property name="Continue" type="xs:boolean"/>
+	</objectType>
+	<objectType name="OrderStatus">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property name="ДатаОтгрузки" type="xs:dateTime" lowerBound="0" nillable="true"/>
+		<property name="Изменен" type="xs:boolean" lowerBound="0"/>
+		<property name="ПечатнаяФормаДокумента" type="xs:base64Binary" lowerBound="0"/>
+		<property name="ПометкаУдаления" type="xs:boolean" lowerBound="0"/>
+		<property name="Проведен" type="xs:boolean" lowerBound="0"/>
+		<property name="Просрочен" type="xs:boolean" lowerBound="0"/>
+		<property name="Состояние" type="xs:string" lowerBound="0"/>
+		<property name="СтатусДокумента" type="xs:string" lowerBound="0"/>
+		<property name="СуммаДолгаПоДокументуУП" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаДокументаУП" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="СуммаНДСДокументаУП" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property name="ДатаСледующегоПлатежа" type="xs:dateTime" lowerBound="0"/>
+		<property name="ДатаПредоплатыПоДокументу" type="xs:dateTime" lowerBound="0"/>
+		<property name="СуммаПредоплатыПоДокументу" type="xs:decimal" lowerBound="0" nillable="true"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:DocumentTabularSectionRow.ЗаказКлиента.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="PaymentStatus">
+		<property name="ref" type="xs:string"/>
+		<property name="Проведен" type="xs:boolean"/>
+	</objectType>
+	<objectType name="Permit">
+		<property name="ResultMessage" type="xs:string"/>
+		<property name="Success" type="xs:boolean"/>
+		<property name="DeleteAppData" type="xs:boolean"/>
+	</objectType>
+	<objectType name="RequestToReturnStatus">
+		<property name="ref" type="xs:string"/>
+		<property name="ДатаОтгрузки" type="xs:dateTime"/>
+		<property name="ДатаПоступления" type="xs:dateTime"/>
+		<property name="Изменен" type="xs:boolean"/>
+		<property name="ПечатнаяФормаДокумента" type="xs:base64Binary"/>
+		<property name="ПометкаУдаления" type="xs:boolean"/>
+		<property name="Проведен" type="xs:boolean"/>
+		<property name="Состояние" type="xs:string"/>
+		<property name="Статус" type="xs:string"/>
+		<property name="СуммаДолгаПоДокументуУП" type="xs:decimal"/>
+		<property name="СуммаДокументаУП" type="xs:decimal"/>
+		<property name="СуммаНДСДокументаУП" type="xs:decimal"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДополнительныеРеквизиты" type="d3p1:DocumentTabularSectionRow.ЗаявкаНаВозвратТоваровОтКлиента.ДополнительныеРеквизиты" lowerBound="0" upperBound="99999" nillable="true"/>
+	</objectType>
+	<objectType name="Settings">
+		<property name="AddChangeCustomer" type="xs:boolean" nillable="true"/>
+		<property name="AddChangeCustomerOrders" type="xs:boolean" nillable="true"/>
+		<property name="UsingCustomerAgreement" type="xs:decimal" nillable="true"/>
+		<property name="UsePricesInOrderLine" type="xs:boolean" nillable="true"/>
+		<property name="UseCustomerContract" type="xs:boolean" nillable="true"/>
+		<property name="UseGoodsBalance" type="xs:boolean" nillable="true"/>
+		<property name="PartnersHowContractors" type="xs:boolean" nillable="true"/>
+		<property name="UseCommission" type="xs:boolean" nillable="true"/>
+		<property name="UseManualDiscounts" type="xs:boolean" nillable="true"/>
+		<property name="UseStoreInOrderLine" type="xs:boolean" nillable="true"/>
+		<property name="UseOrderStatus" type="xs:boolean" nillable="true"/>
+		<property name="ChangePriceInOrder" type="xs:boolean" nillable="true"/>
+		<property name="FrequencyExchangeRates" type="xs:decimal" nillable="true"/>
+		<property name="FrequencyExchangeBalance" type="xs:decimal" nillable="true"/>
+		<property name="PrefixIB" type="xs:string" nillable="true"/>
+		<property name="MessageNumberIn" type="xs:decimal" nillable="true"/>
+		<property name="MessageNumberOut" type="xs:decimal" nillable="true"/>
+		<property name="DetailJobTargets" type="xs:boolean" nillable="true"/>
+		<property name="UsingJobTargets" type="xs:decimal" nillable="true"/>
+		<property name="UseCashPayment" type="xs:boolean" nillable="true"/>
+		<property name="UseCardPayment" type="xs:boolean" nillable="true"/>
+		<property name="UseCashRegister" type="xs:boolean" nillable="true"/>
+		<property name="CardsTypes" type="xs:string" nillable="true"/>
+		<property name="UsePushNotifications" type="xs:boolean" nillable="true"/>
+		<property name="GoogleCloudProjectNumber" type="xs:string" nillable="true"/>
+		<property name="UseWeight" type="xs:boolean" nillable="true"/>
+		<property name="UseImages" type="xs:boolean" nillable="true"/>
+		<property name="UnitWeight" type="xs:string" nillable="true"/>
+		<property name="UseRequestsToReturnOfGoodsByClient" type="xs:boolean" nillable="true"/>
+		<property name="UseSimplifiedClientInput" type="xs:boolean" nillable="true"/>
+		<property name="CheckTINRussianRules" type="xs:boolean" nillable="true"/>
+		<property name="UseAdditionalProps" type="xs:boolean" nillable="true"/>
+		<property name="UseCommonAdditionalValues" type="xs:boolean" nillable="true"/>
+		<property name="UseCommonAdditionalProps" type="xs:boolean" nillable="true"/>
+		<property name="ShowOddments" type="xs:boolean" nillable="true"/>
+		<property name="AttachPhotos" type="xs:boolean" lowerBound="0" nillable="true"/>
+	</objectType>
+	<objectType name="ЛюбаяСсылка">
+		<property name="СсылкаНаОбъект">
+			<typeDef xsi:type="ObjectType" ordered="false" sequenced="true">
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидНоменклатурыГруппаСсылка" type="d5p1:CatalogRef.ВидНоменклатурыГруппа" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидНоменклатурыСсылка" type="d5p1:CatalogRef.ВидНоменклатуры" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="УпаковкаСсылка" type="d5p1:CatalogRef.Упаковка" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЕдиницаИзмеренияСсылка" type="d5p1:CatalogRef.ЕдиницаИзмерения" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВидЦенСсылка" type="d5p1:CatalogRef.ВидЦен" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлиентСсылка" type="d5p1:CatalogRef.Клиент" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлиентГруппаСсылка" type="d5p1:CatalogRef.КлиентГруппа" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ДоговорКлиентаСсылка" type="d5p1:CatalogRef.ДоговорКлиента" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтактноеЛицоКлиентаСсылка" type="d5p1:CatalogRef.КонтактноеЛицоКлиента" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КонтрагентСсылка" type="d5p1:CatalogRef.Контрагент" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="НоменклатураСсылка" type="d5p1:CatalogRef.Номенклатура" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="НоменклатураГруппаСсылка" type="d5p1:CatalogRef.НоменклатураГруппа" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="НоменклатураПрисоединенныйФайлСсылка" type="d5p1:CatalogRef.НоменклатураПрисоединенныйФайл" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ОрганизацияСсылка" type="d5p1:CatalogRef.Организация" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="СкладСсылка" type="d5p1:CatalogRef.Склад" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="СкладГруппаСсылка" type="d5p1:CatalogRef.СкладГруппа" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="СтранаМираСсылка" type="d5p1:CatalogRef.СтранаМира" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЦеноваяГруппаСсылка" type="d5p1:CatalogRef.ЦеноваяГруппа" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЗаданиеТорговомуПредставителюСсылка" type="d5p1:DocumentRef.ЗаданиеТорговомуПредставителю" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ЗаказКлиентаСсылка" type="d5p1:DocumentRef.ЗаказКлиента" lowerBound="0"/>
+				<property xmlns:d5p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ОплатаКлиентаСсылка" type="d5p1:DocumentRef.ОплатаКлиента" lowerBound="0"/>
+			</typeDef>
+		</property>
+	</objectType>
+	<objectType name="УдалениеОбъекта">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="СсылкаНаОбъект" type="d3p1:ЛюбаяСсылка"/>
+	</objectType>
+	<objectType name="CatalogObject.ЗаказПокупателяПрисоединенныеФайлы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="КлючевыеСвойства" type="d3p1:КлючевыеСвойстваЗаказПокупателяПрисоединенныеФайлы"/>
+		<property name="DeletionMark" type="xs:boolean"/>
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="ВладелецФайла" type="d3p1:КлючевыеСвойстваЗаказКлиента"/>
+		<property name="ДатаСоздания" type="xs:dateTime"/>
+		<property name="Описание" type="xs:string" lowerBound="0"/>
+		<property name="Размер" type="xs:decimal" lowerBound="0"/>
+		<property name="Расширение" type="xs:string" lowerBound="0"/>
+		<property name="ХранимыйФайл" type="xs:base64Binary"/>
+	</objectType>
+	<objectType name="КлючевыеСвойстваЗаказПокупателяПрисоединенныеФайлы">
+		<property xmlns:d3p1="http://v8.1c.ru/edi/edi_stnd/EnterpriseData/1.7.Orders" name="Ссылка" type="d3p1:CatalogRef.ЗаказПокупателяПрисоединенныйФайл"/>
+		<property name="Description" type="xs:string" lowerBound="0"/>
+	</objectType>
+</package>
